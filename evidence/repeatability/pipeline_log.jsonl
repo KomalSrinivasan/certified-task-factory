@@ -1,0 +1,16 @@
+{"t": "2026-11-30T11:45:35", "slug": "command-aliases", "event": "generate", "cost_usd": 1.6100909999999995, "wall_sec": 872.4, "turns": 26, "error": false}
+{"t": "2026-11-30T13:47:44", "slug": "command-aliases", "event": "gates", "attempt": 0, "passed": false, "summary": {"G1": true, "G2": true, "G3": false, "G4": true, "G5": false, "G7": true}}
+{"t": "2026-11-30T13:50:22", "slug": "command-aliases", "event": "repair", "attempt": 1, "cost_usd": 0.7266705999999999, "wall_sec": 158.0}
+{"t": "2026-11-30T14:22:59", "slug": "command-aliases", "event": "gates", "attempt": 1, "passed": true, "summary": {"G1": true, "G2": true, "G3": true, "G4": true, "G5": true, "G7": true}}
+{"t": "2026-11-30T14:30:07", "slug": "option-constraints", "event": "generate", "cost_usd": 1.8731343999999994, "wall_sec": 427.5, "turns": 35, "error": false}
+{"t": "2026-11-30T14:46:18", "slug": "option-constraints", "event": "gates", "attempt": 0, "passed": true, "summary": {"G1": true, "G2": true, "G3": true, "G4": true, "G5": true, "G7": true}}
+{"t": "2026-11-30T14:53:10", "slug": "duration-type", "event": "generate", "cost_usd": 1.6603322, "wall_sec": 411.4, "turns": 27, "error": false}
+{"t": "2026-11-30T15:11:17", "slug": "duration-type", "event": "gates", "attempt": 0, "passed": true, "summary": {"G1": true, "G2": true, "G3": true, "G4": true, "G5": true, "G7": true}}
+{"t": "2026-11-30T15:14:47", "slug": "help-groups", "event": "generate", "cost_usd": 0.9262595999999998, "wall_sec": 209.3, "turns": 25, "error": false}
+{"t": "2026-11-30T15:31:15", "slug": "help-groups", "event": "gates", "attempt": 0, "passed": true, "summary": {"G1": true, "G2": true, "G3": true, "G4": true, "G5": true, "G7": true}}
+{"t": "2026-11-30T15:37:57", "slug": "async-callbacks", "event": "generate", "cost_usd": 1.6416658000000002, "wall_sec": 401.9, "turns": 28, "error": false}
+{"t": "2026-11-30T15:55:23", "slug": "async-callbacks", "event": "gates", "attempt": 0, "passed": false, "summary": {"G1": false, "G2": true, "G3": true, "G4": true, "G5": false, "G7": true}}
+{"t": "2026-11-30T15:57:20", "slug": "async-callbacks", "event": "repair", "attempt": 1, "cost_usd": 0.43209240000000004, "wall_sec": 116.5}
+{"t": "2026-11-30T16:14:23", "slug": "async-callbacks", "event": "gates", "attempt": 1, "passed": true, "summary": {"G1": true, "G2": true, "G3": true, "G4": true, "G5": true, "G7": true}}
+{"t": "2026-11-30T16:14:36", "slug": "*", "event": "matrix", "passed": true, "off_diagonal_max": 0.0}
+{"t": "2026-11-30T16:38:23", "slug": "*", "event": "harbor", "nop": {"option-constraints": 0.0, "help-groups": 0.0, "async-callbacks": 0.0, "command-aliases": 0.0, "duration-type": 0.0}, "oracle": {"command-aliases": 1.0, "option-constraints": 1.0, "duration-type": 1.0, "help-groups": 1.0, "async-callbacks": 1.0}}

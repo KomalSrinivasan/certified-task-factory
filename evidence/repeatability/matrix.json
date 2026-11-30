@@ -1,0 +1,135 @@
+{
+ "pass": true,
+ "matrix_rows_solution_cols_tests": {
+  "async-callbacks": {
+   "async-callbacks": 1.0,
+   "command-aliases": 0.0,
+   "duration-type": 0.0,
+   "help-groups": 0.0,
+   "option-constraints": 0.0
+  },
+  "command-aliases": {
+   "async-callbacks": 0.0,
+   "command-aliases": 1.0,
+   "duration-type": 0.0,
+   "help-groups": 0.0,
+   "option-constraints": 0.0
+  },
+  "duration-type": {
+   "async-callbacks": 0.0,
+   "command-aliases": 0.0,
+   "duration-type": 1.0,
+   "help-groups": 0.0,
+   "option-constraints": 0.0
+  },
+  "help-groups": {
+   "async-callbacks": 0.0,
+   "command-aliases": 0.0,
+   "duration-type": 0.0,
+   "help-groups": 1.0,
+   "option-constraints": 0.0
+  },
+  "option-constraints": {
+   "async-callbacks": 0.0,
+   "command-aliases": 0.0,
+   "duration-type": 0.0,
+   "help-groups": 0.0,
+   "option-constraints": 1.0
+  }
+ },
+ "off_diagonal_max": 0.0,
+ "function_jaccard": {
+  "async-callbacks": {
+   "async-callbacks": 1.0,
+   "command-aliases": 0.059,
+   "duration-type": 0.0,
+   "help-groups": 0.111,
+   "option-constraints": 0.077
+  },
+  "command-aliases": {
+   "async-callbacks": 0.059,
+   "command-aliases": 1.0,
+   "duration-type": 0.0,
+   "help-groups": 0.167,
+   "option-constraints": 0.059
+  },
+  "duration-type": {
+   "async-callbacks": 0.0,
+   "command-aliases": 0.0,
+   "duration-type": 1.0,
+   "help-groups": 0.0,
+   "option-constraints": 0.0
+  },
+  "help-groups": {
+   "async-callbacks": 0.111,
+   "command-aliases": 0.167,
+   "duration-type": 0.0,
+   "help-groups": 1.0,
+   "option-constraints": 0.111
+  },
+  "option-constraints": {
+   "async-callbacks": 0.077,
+   "command-aliases": 0.059,
+   "duration-type": 0.0,
+   "help-groups": 0.111,
+   "option-constraints": 1.0
+  }
+ },
+ "touched": {
+  "async-callbacks": [
+   "src/click/core.py:Context",
+   "src/click/core.py:Group",
+   "src/click/core.py:__init__",
+   "src/click/core.py:chained",
+   "src/click/core.py:decorator",
+   "src/click/core.py:function",
+   "src/click/core.py:invoke",
+   "src/click/core.py:result_callback",
+   "src/click/core.py:run_coroutine"
+  ],
+  "command-aliases": [
+   "src/click/core.py:Command",
+   "src/click/core.py:CommandCollection",
+   "src/click/core.py:Group",
+   "src/click/core.py:__init__",
+   "src/click/core.py:_command_aliases",
+   "src/click/core.py:_complete_visible_commands",
+   "src/click/core.py:_register_aliases",
+   "src/click/core.py:_resolve_alias",
+   "src/click/core.py:_source_for",
+   "src/click/core.py:add_command",
+   "src/click/core.py:format_commands",
+   "src/click/core.py:get_command",
+   "src/click/core.py:resolve_command",
+   "src/click/core.py:to_info_dict"
+  ],
+  "duration-type": [
+   "src/click/types.py:Duration",
+   "src/click/types.py:DurationInfoDict",
+   "src/click/types.py:__init__",
+   "src/click/types.py:__repr__",
+   "src/click/types.py:_parse",
+   "src/click/types.py:convert",
+   "src/click/types.py:get_metavar",
+   "src/click/types.py:to_info_dict"
+  ],
+  "help-groups": [
+   "src/click/core.py:Command",
+   "src/click/core.py:Option",
+   "src/click/core.py:__init__",
+   "src/click/core.py:format_options",
+   "src/click/core.py:to_info_dict"
+  ],
+  "option-constraints": [
+   "src/click/core.py:Command",
+   "src/click/core.py:Option",
+   "src/click/core.py:__init__",
+   "src/click/core.py:_check_option_constraints",
+   "src/click/core.py:_constraint_display_name",
+   "src/click/core.py:_normalize_constraint_names",
+   "src/click/core.py:_validate_option_constraints",
+   "src/click/core.py:is_given",
+   "src/click/core.py:parse_args"
+  ]
+ }
+}

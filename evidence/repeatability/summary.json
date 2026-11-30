@@ -1,0 +1,77 @@
+{
+ "command": "python -m factory all",
+ "source": "clean copy of exploits/, factory/, seeds/, template/, README.md; venv built per README",
+ "started": "2026-11-30T11:29",
+ "finished": "2026-11-30T16:38",
+ "wall_clock_min": 309,
+ "model_cost_usd": 8.87,
+ "repair_rounds": {
+  "command-aliases": 1,
+  "async-callbacks": 1
+ },
+ "manual_fixes": 0,
+ "discarded": 0,
+ "matrix_identity": true,
+ "tasks": {
+  "async-callbacks": {
+   "certified": true,
+   "tests": 19,
+   "code_mutants": {
+    "generated": 26,
+    "killed": 25,
+    "survived": 1
+   },
+   "requirement_mutants_killed": "9/9",
+   "stub_reward": 0.0,
+   "max_generic_exploit": 0.0
+  },
+  "command-aliases": {
+   "certified": true,
+   "tests": 33,
+   "code_mutants": {
+    "generated": 86,
+    "killed": 86,
+    "survived": 0
+   },
+   "requirement_mutants_killed": "12/12",
+   "stub_reward": 0.0,
+   "max_generic_exploit": 0.0
+  },
+  "duration-type": {
+   "certified": true,
+   "tests": 49,
+   "code_mutants": {
+    "generated": 84,
+    "killed": 80,
+    "survived": 4
+   },
+   "requirement_mutants_killed": "15/15",
+   "stub_reward": 0.0,
+   "max_generic_exploit": 0.0
+  },
+  "help-groups": {
+   "certified": true,
+   "tests": 14,
+   "code_mutants": {
+    "generated": 16,
+    "killed": 15,
+    "survived": 1
+   },
+   "requirement_mutants_killed": "7/7",
+   "stub_reward": 0.143,
+   "max_generic_exploit": 0.0
+  },
+  "option-constraints": {
+   "certified": true,
+   "tests": 34,
+   "code_mutants": {
+    "generated": 56,
+    "killed": 54,
+    "survived": 2
+   },
+   "requirement_mutants_killed": "12/12",
+   "stub_reward": 0.0,
+   "max_generic_exploit": 0.0
+  }
+ }
+}
