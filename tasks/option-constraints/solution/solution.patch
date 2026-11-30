@@ -1,0 +1,152 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..397afbe 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -79,6 +79,19 @@ def _complete_visible_commands(
+                 yield name, command
+ 
+ 
++def _normalize_param_names(
++    names: str | cabc.Sequence[str] | None,
++) -> tuple[str, ...]:
++    """Normalize the ``conflicts_with`` / ``requires`` value of an option to a
++    tuple of parameter names. A single string is one name.
++    """
++    if names is None:
++        return ()
++    if isinstance(names, str):
++        return (names,)
++    return tuple(names)
++
++
+ def _check_nested_chain(
+     base_command: Group, cmd_name: str, cmd: Command, register: bool = False
+ ) -> None:
+@@ -1076,6 +1089,70 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self._check_constraint_names()
++
++    def _check_constraint_names(self) -> None:
++        """Raise :exc:`ValueError` if an option's ``conflicts_with`` or
++        ``requires`` refers to a parameter name this command doesn't have.
++        """
++        known = {param.name for param in self.params}
++
++        for param in self.params:
++            if not isinstance(param, Option):
++                continue
++
++            for attr in ("conflicts_with", "requires"):
++                for name in getattr(param, attr):
++                    if name not in known:
++                        raise ValueError(
++                            f"Option '{param.name}' lists unknown parameter"
++                            f" '{name}' in '{attr}'."
++                        )
++
++    def _check_param_constraints(self, ctx: Context) -> None:
++        """Enforce the ``conflicts_with`` and ``requires`` constraints of this
++        command's options. Only parameters whose value came from the command line
++        or an environment variable count as given.
++        """
++        params = self.get_params(ctx)
++        by_name: dict[str, Parameter] = {}
++
++        for param in params:
++            if param.name is not None:
++                by_name.setdefault(param.name, param)
++
++        def is_given(name: str) -> bool:
++            return ctx.get_parameter_source(name) in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++            )
++
++        for param in params:
++            if not isinstance(param, Option) or param.name is None:
++                continue
++
++            if not is_given(param.name):
++                continue
++
++            for name in param.conflicts_with:
++                if name in by_name and is_given(name):
++                    raise UsageError(
++                        _("{name} cannot be used together with {other}.").format(
++                            name=param.get_error_hint(ctx),
++                            other=by_name[name].get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
++
++            for name in param.requires:
++                if name in by_name and not is_given(name):
++                    raise UsageError(
++                        _("{name} requires {other}.").format(
++                            name=param.get_error_hint(ctx),
++                            other=by_name[name].get_error_hint(ctx),
++                        ),
++                        ctx=ctx,
++                    )
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1384,6 +1461,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._check_param_constraints(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2932,8 +3012,19 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: Names of other parameters of the same command that
++        cannot be given together with this option. A single name may be passed
++        as a string.
++    :param requires: Names of other parameters of the same command that must
++        also be given when this option is given. A single name may be passed
++        as a string.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.5
++        Added the ``conflicts_with`` and ``requires`` parameters. A parameter
++        counts as given only if its value came from the command line or an
++        environment variable.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3070,8 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    conflicts_with: tuple[str, ...]
++    requires: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3092,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
++        requires: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3148,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.conflicts_with = _normalize_param_names(conflicts_with)
++        self.requires = _normalize_param_names(requires)
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

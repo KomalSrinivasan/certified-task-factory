@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+# Only the agent's source tree crosses into the fresh verifier container.
+artifacts = ["/app/src"]
+
+[task]
+name = "certfactory/click-command-aliases"
+description = "Command aliases for click groups (feature task on pallets/click 8.5.1, base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1)"
+authors = [{ name = "Controlled Freaks" }]
+keywords = ["click", "python", "feature", "dispatch"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_tag = "8.5.1"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+repo_license = "BSD-3-Clause"
+task_license = "BSD-3-Clause"
+category = "feature"
+behaviour_class = "dispatch"
+demand_signal = ["https://github.com/pallets/click/issues/28", "https://github.com/pallets/click/issues/1346"]
+f2p_count = 31
+p2p_count = 2434
+canary = "CANARY certfactory-03524e65-10e1-4a9c-ae83-4a0ba0b88889"
+
+[verifier]
+timeout_sec = 1200.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096

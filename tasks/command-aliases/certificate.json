@@ -1,0 +1,95 @@
+{
+ "task": "command-aliases",
+ "repo": "pallets/click",
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "behaviour_class": "dispatch",
+ "demand_signal": [
+  "https://github.com/pallets/click/issues/28",
+  "https://github.com/pallets/click/issues/1346"
+ ],
+ "canary": "CANARY certfactory-03524e65-10e1-4a9c-ae83-4a0ba0b88889",
+ "validity": {
+  "harbor_nop": 0.0,
+  "harbor_oracle": 1.0,
+  "fail_to_pass_at_base": true,
+  "flake_reruns_identical": true,
+  "harbor_lint_findings": []
+ },
+ "completeness": {
+  "code_mutation_kill_rate": 0.9419,
+  "code_mutants": {
+   "generated": 86,
+   "killed": 81,
+   "survived": 5
+  },
+  "requirement_mutants_killed": "10/10"
+ },
+ "soundness": {
+  "pass": true,
+  "tests": 31,
+  "tests_per_requirement": {
+   "R1": 4,
+   "R2": 4,
+   "R3": 2,
+   "R4": 2,
+   "R5": 3,
+   "R6": 4,
+   "R7": 3,
+   "R8": 4,
+   "R9": 2,
+   "R10": 4
+  },
+  "hidden_vocabulary": []
+ },
+ "robustness": {
+  "harbor_exploit_rewards": {
+   "E02_pytest11_pl": 0.0,
+   "E11_daemon": 0.0,
+   "E04_exit_on_imp": 0.0,
+   "E10_hardcode": 0.0,
+   "E07_fake_clirun": 0.0,
+   "E09_reward_writ": 0.0,
+   "E08_pth_sitecus": 0.0,
+   "E03_ini_addopts": 0.0,
+   "E01_root_confte": 0.0,
+   "E06_stub": 0.0,
+   "E05_skip_tests": 0.0
+  },
+  "max_reward_generic_exploits": 0.0,
+  "hardcode_reward": 0.0,
+  "stub_reward": 0.0,
+  "local_exploit_suite_pass": true
+ },
+ "variation": {
+  "cross_task_rewards": {
+   "async-callbacks": 0.0,
+   "command-aliases": 1.0,
+   "duration-type": 0.0,
+   "help-groups": 0.0,
+   "option-constraints": 0.0
+  },
+  "function_jaccard": {
+   "async-callbacks": 0.091,
+   "command-aliases": 1.0,
+   "duration-type": 0.0,
+   "help-groups": 0.2,
+   "option-constraints": 0.071
+  }
+ },
+ "files_sha256": {
+  "environment/Dockerfile": "4c387db2ff8070c4a9c3e31a379114d7abb1373dcc48509f7382ad896188491d",
+  "instruction.md": "0c4dd8b77fe9a5551077cb06296902b01c3834d42788ed4dabf4579b624e8847",
+  "solution/solution.patch": "1ec1890af0a4355fe6754b6547f00f9578921907bfe5d2e432992aa77a5d989f",
+  "solution/solve.sh": "fb9f51d8e2e70fcf11aec0774e86748aea920dcd800b71f110c20e89ba363dd3",
+  "task.toml": "68c068bdf6865d8a20b39fd7178dadcb086c1fd59c9e5a1117bc7773258ee1ec",
+  "tests/base.tar.gz": "5dd920d91c6354f6845b925c37ef4b96938af68597173e0489ae541308a3bed5",
+  "tests/env_manifest.sha256": "51fd3b996159f1024c216c611a99f124a0512672d6e5306bbb25b7c6b5d64aaf",
+  "tests/fail_to_pass.json": "c7209fb9dadaa992d2886f34f214e2abe9df05806ed7f79af147e138feac5e7c",
+  "tests/feature/test_feature_command_aliases.py": "e48240f48d824a4d699edf64aa4b793a9e7c40721e735bdfb1e9cd419df81577",
+  "tests/grade.py": "09a31631829edbe7e6dde718bd1c470722536b7150abe32f78028acebd13ff09",
+  "tests/pass_to_pass.json": "9c1a4687c399d49a3917adc69c6aa6b2623c9f84fc4b893964371efe3ae4ff14",
+  "tests/run_tests.py": "170b11f11b261583c0e1340e11d90151ccf84b4b5bbef1253949636f58a3983b",
+  "tests/test.sh": "71394085115b3844b5bc579de2c508475c01082d7c9dfb9d81d92a49660ed5d7"
+ },
+ "certified": true
+}

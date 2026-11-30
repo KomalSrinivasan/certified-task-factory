@@ -1,0 +1,107 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..0829c4d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -121,6 +121,25 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++def _default_async_runner(coro: cabc.Coroutine[t.Any, t.Any, V]) -> V:
++    """Run a coroutine returned by an async callback to completion with
++    :func:`asyncio.run`. ``asyncio`` is imported lazily so that importing
++    Click stays light.
++    """
++    import asyncio
++
++    try:
++        asyncio.get_running_loop()
++    except RuntimeError:
++        return asyncio.run(coro)
++
++    # Close the coroutine so Python does not warn that it was never awaited.
++    coro.close()
++    raise RuntimeError(
++        "Cannot run async callback: an event loop is already running in this thread."
++    )
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -280,6 +299,14 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param async_runner: A callable that is passed the coroutine returned by
++        an ``async def`` callback and must run it to completion, returning
++        its result. If not set, it defaults to the value from the parent
++        context, or :func:`asyncio.run` at the top level.
++
++    .. versionchanged:: 8.6
++        Added the ``async_runner`` parameter. Callbacks defined with
++        ``async def`` are run to completion.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +363,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    async_runner: t.Callable[[cabc.Coroutine[t.Any, t.Any, t.Any]], t.Any] | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +388,8 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        async_runner: t.Callable[[cabc.Coroutine[t.Any, t.Any, t.Any]], t.Any]
++        | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +537,15 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if async_runner is None and parent is not None:
++            async_runner = parent.async_runner
++
++        #: Runs the coroutine returned by an ``async def`` callback. ``None``
++        #: means :func:`asyncio.run` is used.
++        #:
++        #: .. versionadded:: 8.6
++        self.async_runner = async_runner
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -871,6 +910,13 @@ class Context:
+             (options and click arguments) must be keyword arguments and Click
+             will fill in defaults.
+ 
++        If the callback returns a coroutine, for example because it was
++        defined with ``async def``, the coroutine is run to completion with
++        :attr:`async_runner` and its result is returned.
++
++        .. versionchanged:: 8.6
++            Coroutines returned by the callback are run to completion.
++
+         .. versionchanged:: 8.0
+             All ``kwargs`` are tracked in :attr:`params` so they will be
+             passed if :meth:`forward` is called at multiple levels.
+@@ -908,7 +954,13 @@ class Context:
+             ctx = self
+ 
+         with augment_usage_errors(self), ctx:
+-            return callback(*args, **kwargs)
++            rv = callback(*args, **kwargs)
++
++            if inspect.iscoroutine(rv):
++                runner = ctx.async_runner or _default_async_runner
++                rv = runner(rv)
++
++            return rv
+ 
+     def forward(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any:
+         """Similar to :meth:`invoke` but fills in default keyword
