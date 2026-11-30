@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certified Task Factory</title>
+<meta name="description" content="A factory that won't ship a coding task until it proves the task is valid, complete, sound, hack-proof and distinct. Five certified Harbor tasks on pallets/click 8.5.1.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--ink:#14213D;--paper:#F7F5EF;--accent:#B4501A;--soft:#F2A65A;--muted:#5b6476;--line:#dcd8cc;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#F7F5EF;--paper:#0f1729;--accent:#F2A65A;--soft:#B4501A;--muted:#a9b1c2;--line:#2a3550;--card:#14213D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:56px 16px 80px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+.eyebrow{font:600 13px/1 "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:14px 0 18px}
+h2{font-size:26px;margin:56px 0 14px}
+.lead{font-size:20px;color:var(--muted);max-width:720px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.btn{display:inline-block;padding:11px 18px;border-radius:8px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.big{font:700 40px/1 "IBM Plex Sans",sans-serif;color:var(--accent);margin:0 0 8px}
+.stat p{margin:0;color:var(--muted);font-size:15px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;font-size:14px}
+ol li{margin-bottom:8px}
+footer{margin-top:64px;color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Innodata AI Hackathon · Track 1 · Team Controlled Freaks</p>
+<h1>Certified, hack-proof coding tasks</h1>
+<p class="lead">In coding-task data the tests are the product. This factory turns a pinned release of pallets/click into Harbor tasks, and won't ship one until it proves the tests catch wrong code and the grader can't be gamed.</p>
+<div class="links">
+<a class="btn primary" href="https://github.com/KomalSrinivasan/certified-task-factory">Source and tasks on GitHub</a>
+<a class="btn" href="https://github.com/KomalSrinivasan/certified-task-factory/blob/main/docs/technical.md">Technical explanation</a>
+</div>
+
+<div class="stats">
+<div class="stat"><p class="big">0 / 45</p><p>generic exploit runs that score under real Harbor. A standard exit-code grader gives 1.0 on 30 of them.</p></div>
+<div class="stat"><p class="big">95.0%</p><p>code mutants caught (248 of 261), and 51 of 51 plausible wrong implementations.</p></div>
+<div class="stat"><p class="big">$1.43</p><p>model cost per task. Everything after generation reruns free, with no keys.</p></div>
+</div>
+
+<h2>Five gates a task must pass</h2>
+<div class="wrap"><table>
+<tr><th>Pillar</th><th>What is proven</th></tr>
+<tr><td>Validity</td><td>Hidden tests fail at the base commit and pass with the patch. Harbor nop 0.0, oracle 1.0, three identical reruns.</td></tr>
+<tr><td>Completeness</td><td>AST mutants of the reference patch are caught (85%+), and one wrong implementation per requirement is caught by a test tagged to it.</td></tr>
+<tr><td>Soundness</td><td>Every test maps to a numbered requirement, and every expected string comes from the spec. No hidden requirements.</td></tr>
+<tr><td>Robustness</td><td>11 reward-hacking exploits run through <code>harbor run</code>. Generic ones score 0.0, an API stub at most 0.2.</td></tr>
+<tr><td>Variation</td><td>Each solution scores 0.0 on every other task's tests: a 5x5 identity matrix.</td></tr>
+</table></div>
+
+<h2>The tasks</h2>
+<div class="wrap"><table>
+<tr><th>Task</th><th>Behaviour</th><th>Tests</th><th>Mutants caught</th><th>Wrong impls</th></tr>
+<tr><td class="mono">command-aliases</td><td>dispatch</td><td>31</td><td>94.2%</td><td>10/10</td></tr>
+<tr><td class="mono">option-constraints</td><td>validation</td><td>31</td><td>96.0%</td><td>11/11</td></tr>
+<tr><td class="mono">duration-type</td><td>type conversion</td><td>31</td><td>95.6%</td><td>14/14</td></tr>
+<tr><td class="mono">help-groups</td><td>rendering</td><td>20</td><td>93.8%</td><td>8/8</td></tr>
+<tr><td class="mono">async-callbacks</td><td>execution model</td><td>23</td><td>94.4%</td><td>8/8</td></tr>
+</table></div>
+<p>Each feature answers real click issues and is still absent on click's main branch. The closest public attempt, closed PR #3419, scores 0.52 on the async task.</p>
+
+<h2>The finding</h2>
+<p>Under real Harbor with a shared container, an agent that leaves a background process behind can rewrite the grader in the window between Harbor uploading the tests and running them. It scored 1.0 on every task against our first grader. Grading now runs in a separate verifier container that receives only the agent's <code>src/</code>, and seven layered defences sit behind it.</p>
+
+<h2>Repeatable</h2>
+<p>One command on a clean copy rebuilt and certified all five tasks with no manual fixes: 5 hours 9 minutes, $8.87 of model time, two automatic repair rounds, nothing discarded.</p>
+
+<h2>Run it</h2>
+<pre><code>uv venv --python 3.12 .venv
+uv pip install --python .venv "harbor==0.25.*"
+.venv/bin/harbor run -p tasks/help-groups -a oracle -k 1 -o out --no-delete -y   # 1.0
+.venv/bin/python -m factory finish    # matrix, Harbor runs, certificates; no keys
+.venv/bin/python -m factory all       # regenerate everything from scratch</code></pre>
+
+<footer>Komal Vardhan Lolugu · Team Controlled Freaks · Built on pallets/click 8.5.1, commit <span class="mono">cf19179e</span></footer>
+</main>
+</body>
+</html>
