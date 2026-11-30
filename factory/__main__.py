@@ -22,7 +22,9 @@ def log(slug, event, **kw):
 
 
 def task(slug):
+    print(f"[{slug}] generating spec, patch, hidden tests, wrong implementations, exploits", flush=True)
     out = generate.run(slug)
+    print(f"[{slug}] generated: ${out.get('total_cost_usd') or 0:.2f}, {out.get('wall_sec') or 0:.0f}s; running gates", flush=True)
     log(slug, "generate", cost_usd=out.get("total_cost_usd"), wall_sec=out.get("wall_sec"),
         turns=out.get("num_turns"), error=out.get("is_error"))
     for attempt in range(MAX_REPAIRS + 1):
@@ -31,10 +33,13 @@ def task(slug):
         log(slug, "gates", attempt=attempt, passed=not fails,
             summary={g: rep[g]["pass"] for g in ("G1", "G2", "G3", "G4", "G5", "G7") if g in rep})
         if not fails:
+            print(f"[{slug}] ALL GATES PASS (attempt {attempt})", flush=True)
             return True
         if attempt == MAX_REPAIRS:
             log(slug, "discarded", reason=fails[:2000])
+            print(f"[{slug}] DISCARDED after {MAX_REPAIRS} repair rounds", flush=True)
             return False
+        print(f"[{slug}] gates failed; repair round {attempt + 1} with the gate report", flush=True)
         out = generate.repair(slug, fails)
         log(slug, "repair", attempt=attempt + 1, cost_usd=out.get("total_cost_usd"), wall_sec=out.get("wall_sec"))
 
