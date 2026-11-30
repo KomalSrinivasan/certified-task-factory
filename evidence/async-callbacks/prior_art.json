@@ -1,0 +1,30 @@
+{
+ "probe": "Closed upstream PR pallets/click#3419 (Support async command callbacks), src/ changes only, one trivial conflict resolved, graded by the shipped async-callbacks grader",
+ "reward": 0.5217391304347826,
+ "f2p_passed": 12,
+ "f2p_total": 23,
+ "p2p_failed": 0,
+ "failed_by_requirement": {
+  "R6": [
+   "test_async_result_callback_with_custom_runner"
+  ],
+  "R3": [
+   "test_async_runner_context_setting_receives_coroutine_once",
+   "test_async_runner_default_none_and_context_argument",
+   "test_async_runner_return_value_is_used_and_sync_not_routed"
+  ],
+  "R4": [
+   "test_async_runner_inherited_by_nested_subcommands",
+   "test_async_runner_subcommand_override"
+  ],
+  "R8": [
+   "test_asyncio_imported_only_for_default_runner",
+   "test_custom_runner_keeps_asyncio_unimported"
+  ],
+  "R5": [
+   "test_running_loop_custom_runner_is_still_called",
+   "test_running_loop_raises_and_closes_coroutine",
+   "test_running_loop_with_cli_runner_exit_code"
+  ]
+ }
+}

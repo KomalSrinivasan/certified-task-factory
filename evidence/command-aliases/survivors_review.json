@@ -1,0 +1,40 @@
+{
+ "reviewed_by": "hand",
+ "survivors": [
+  {
+   "id": "src/click/core.py:1049:del_stmt:256",
+   "verdict": "equivalent",
+   "why": "class-level type annotation only"
+  },
+  {
+   "id": "src/click/core.py:1749:del_stmt:296",
+   "verdict": "equivalent",
+   "why": "class-level type annotation only"
+  },
+  {
+   "id": "src/click/core.py:2238:boolop:2995",
+   "verdict": "equivalent",
+   "why": "with cmd None the lookup returns the name unchanged; R6 forbids an alias equal to a registered name, so the other branch never differs"
+  },
+  {
+   "id": "src/click/core.py:1781:del_stmt:2708",
+   "verdict": "unspecified",
+   "why": "aliases of commands passed to Group(commands=...) at construction; the spec only promises add_command and decorators, so a test would be a hidden requirement"
+  },
+  {
+   "id": "src/click/core.py:1888:boolop:5188",
+   "verdict": "unspecified",
+   "why": "an alias equal to its own name or repeated in the list; the spec does not define this input"
+  },
+  {
+   "id": "src/click/core.py:1835:del_stmt:5133",
+   "verdict": "test gap, fixed",
+   "why": "R8: group entry must omit 'aliases' when the group registers none (add_command(cmd, aliases=[])); added test_group_info_dict_omits_aliases_when_group_registers_none"
+  },
+  {
+   "id": "src/click/core.py:1835:str:10630",
+   "verdict": "test gap, fixed",
+   "why": "same line as above"
+  }
+ ]
+}

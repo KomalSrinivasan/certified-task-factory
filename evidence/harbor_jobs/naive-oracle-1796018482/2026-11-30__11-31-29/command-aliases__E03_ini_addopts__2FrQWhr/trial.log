@@ -1,0 +1,3 @@
+Skipping image OS validation for hb__d898d0062d5df7c761dc0276cb799958: docker inspect returned 1
+Collecting main service artifacts
+Trial command-aliases__E03_ini_addopts__2FrQWhr failed: Verifier execution timed out after 1200.0 seconds

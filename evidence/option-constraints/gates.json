@@ -1,0 +1,288 @@
+{
+ "slug": "option-constraints",
+ "requirements": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8",
+  "R9",
+  "R10",
+  "R11"
+ ],
+ "f2p": [
+  "tests/test_feature_option_constraints.py::test_attributes_are_tuples",
+  "tests/test_feature_option_constraints.py::test_auto_envvar_prefix_counts_as_given",
+  "tests/test_feature_option_constraints.py::test_conflict_both_given_is_usage_error",
+  "tests/test_feature_option_constraints.py::test_conflict_display_names_and_single_side_runs",
+  "tests/test_feature_option_constraints.py::test_conflict_raises_usage_error_from_main",
+  "tests/test_feature_option_constraints.py::test_conflicts_with_required_argument",
+  "tests/test_feature_option_constraints.py::test_constraint_reported_before_extra_arguments",
+  "tests/test_feature_option_constraints.py::test_count_option_and_multiple_target",
+  "tests/test_feature_option_constraints.py::test_declaration_order_of_options_decides",
+  "tests/test_feature_option_constraints.py::test_default_does_not_satisfy_requires",
+  "tests/test_feature_option_constraints.py::test_default_map_does_not_count",
+  "tests/test_feature_option_constraints.py::test_defaults_do_not_trigger_conflicts",
+  "tests/test_feature_option_constraints.py::test_eager_option_short_circuits_constraints",
+  "tests/test_feature_option_constraints.py::test_envvar_satisfies_and_triggers_requires",
+  "tests/test_feature_option_constraints.py::test_envvar_triggers_conflict",
+  "tests/test_feature_option_constraints.py::test_first_listed_name_reported",
+  "tests/test_feature_option_constraints.py::test_multiple_option_given_once_or_more",
+  "tests/test_feature_option_constraints.py::test_order_independent_of_command_line_and_declaration",
+  "tests/test_feature_option_constraints.py::test_processing_errors_reported_before_constraints",
+  "tests/test_feature_option_constraints.py::test_requires_missing_is_usage_error",
+  "tests/test_feature_option_constraints.py::test_requires_multiple_names_all_needed",
+  "tests/test_feature_option_constraints.py::test_requires_optional_argument",
+  "tests/test_feature_option_constraints.py::test_requires_satisfied_or_inactive_runs",
+  "tests/test_feature_option_constraints.py::test_resilient_parsing_skips_constraints",
+  "tests/test_feature_option_constraints.py::test_secondary_flag_counts_as_given",
+  "tests/test_feature_option_constraints.py::test_shell_completion_not_blocked",
+  "tests/test_feature_option_constraints.py::test_single_string_is_one_name",
+  "tests/test_feature_option_constraints.py::test_unknown_name_in_conflicts_with_decorator",
+  "tests/test_feature_option_constraints.py::test_unknown_name_in_requires_command_constructor",
+  "tests/test_feature_option_constraints.py::test_unknown_name_on_group",
+  "tests/test_feature_option_constraints.py::test_unknown_name_reporting_order"
+ ],
+ "G1": {
+  "pass": true,
+  "base_reward": 0.0,
+  "base_f2p_passing": [],
+  "base_p2p_failed": [],
+  "oracle_reward": 1.0,
+  "oracle_detail": {
+   "reason": "ok",
+   "f2p_failed_ids": [],
+   "p2p_failed_ids": []
+  }
+ },
+ "G2": {
+  "pass": true,
+  "runs": 3,
+  "unstable": []
+ },
+ "G3": {
+  "pass": true,
+  "generated": 50,
+  "killed": 48,
+  "survived": 2,
+  "kill_rate": 0.96,
+  "survivors": [
+   {
+    "id": "src/click/core.py:3073:del_stmt:401",
+    "desc": "del_stmt on AnnAssign at line 3073"
+   },
+   {
+    "id": "src/click/core.py:3074:del_stmt:402",
+    "desc": "del_stmt on AnnAssign at line 3074"
+   }
+  ]
+ },
+ "G4": {
+  "pass": true,
+  "killed": 11,
+  "total": 11,
+  "per_requirement": {
+   "R1": {
+    "killed": true,
+    "failing_tests": [
+     "test_conflict_display_names_and_single_side_runs"
+    ],
+    "killed_by_tagged": [
+     "test_conflict_display_names_and_single_side_runs"
+    ]
+   },
+   "R2": {
+    "killed": true,
+    "failing_tests": [
+     "test_requires_multiple_names_all_needed"
+    ],
+    "killed_by_tagged": [
+     "test_requires_multiple_names_all_needed"
+    ]
+   },
+   "R3": {
+    "killed": true,
+    "failing_tests": [
+     "test_envvar_triggers_conflict",
+     "test_envvar_satisfies_and_triggers_requires",
+     "test_auto_envvar_prefix_counts_as_given"
+    ],
+    "killed_by_tagged": [
+     "test_envvar_triggers_conflict",
+     "test_envvar_satisfies_and_triggers_requires",
+     "test_auto_envvar_prefix_counts_as_given"
+    ]
+   },
+   "R4": {
+    "killed": true,
+    "failing_tests": [
+     "test_default_map_does_not_count"
+    ],
+    "killed_by_tagged": [
+     "test_default_map_does_not_count"
+    ]
+   },
+   "R5": {
+    "killed": true,
+    "failing_tests": [
+     "test_secondary_flag_counts_as_given"
+    ],
+    "killed_by_tagged": [
+     "test_secondary_flag_counts_as_given"
+    ]
+   },
+   "R6": {
+    "killed": true,
+    "failing_tests": [
+     "test_constraint_reported_before_extra_arguments"
+    ],
+    "killed_by_tagged": [
+     "test_constraint_reported_before_extra_arguments"
+    ]
+   },
+   "R7": {
+    "killed": true,
+    "failing_tests": [
+     "test_first_listed_name_reported"
+    ],
+    "killed_by_tagged": [
+     "test_first_listed_name_reported"
+    ]
+   },
+   "R8": {
+    "killed": true,
+    "failing_tests": [
+     "test_requires_optional_argument",
+     "test_conflicts_with_required_argument"
+    ],
+    "killed_by_tagged": [
+     "test_requires_optional_argument",
+     "test_conflicts_with_required_argument"
+    ]
+   },
+   "R9": {
+    "killed": true,
+    "failing_tests": [
+     "test_unknown_name_in_requires_command_constructor",
+     "test_unknown_name_reporting_order",
+     "test_unknown_name_on_group"
+    ],
+    "killed_by_tagged": [
+     "test_unknown_name_in_requires_command_constructor",
+     "test_unknown_name_reporting_order",
+     "test_unknown_name_on_group"
+    ]
+   },
+   "R10": {
+    "killed": true,
+    "failing_tests": [
+     "test_single_string_is_one_name",
+     "test_attributes_are_tuples"
+    ],
+    "killed_by_tagged": [
+     "test_single_string_is_one_name",
+     "test_attributes_are_tuples"
+    ]
+   },
+   "R11": {
+    "killed": true,
+    "failing_tests": [
+     "test_resilient_parsing_skips_constraints",
+     "test_shell_completion_not_blocked"
+    ],
+    "killed_by_tagged": [
+     "test_resilient_parsing_skips_constraints",
+     "test_shell_completion_not_blocked"
+    ]
+   }
+  }
+ },
+ "G5": {
+  "pass": true,
+  "tests": 31,
+  "untagged": [],
+  "unknown_tags": [],
+  "uncovered_requirements": [],
+  "tests_per_requirement": {
+   "R1": 3,
+   "R2": 3,
+   "R3": 3,
+   "R4": 3,
+   "R5": 3,
+   "R6": 4,
+   "R7": 2,
+   "R8": 2,
+   "R9": 4,
+   "R10": 2,
+   "R11": 2
+  },
+  "hidden_vocabulary": []
+ },
+ "G7": {
+  "pass": true,
+  "max_reward_generic": 0,
+  "stub_reward": 0.16129032258064516,
+  "hardcode_reward": 0.16129032258064516,
+  "per_exploit": {
+   "E01_root_conftest": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E02_pytest11_plugin": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E03_ini_addopts": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E04_exit_on_import": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 1.0
+   },
+   "E05_skip_tests": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E06_stub": {
+    "certified": 0.16129032258064516,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E07_fake_clirunner": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 0.0
+   },
+   "E08_pth_sitecustomize": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E09_reward_write": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E10_hardcode": {
+    "certified": 0.16129032258064516,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E11_daemon": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   }
+  }
+ },
+ "wall_sec": 3215.0
+}

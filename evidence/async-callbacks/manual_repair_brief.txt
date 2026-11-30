@@ -1,0 +1,17 @@
+G1 FAILED: on the unmodified base, the hidden tests leave un-awaited coroutine objects behind (async callbacks are
+never awaited on base). They are garbage-collected later, inside an unrelated existing test
+(tests/test_stream_lifecycle.py::test_wrapper_del_does_not_close_underlying_buffer calls gc.collect()), and the repo's
+filterwarnings=error turns the "coroutine ... was never awaited" RuntimeWarning into a failure of THAT existing test.
+Hidden tests must never leak state into other tests, on base or with any implementation: every test that creates a
+coroutine-returning callback must make sure any coroutine created during the test is closed or collected inside the
+test itself (e.g. run the body under warnings.catch_warnings(record=True) + gc.collect() at the end of the test, or track
+and close coroutines in a try/finally), so nothing is left for later tests.
+
+G4 FAILED: requirement mutants R5 and R6 are not caught by a test tagged R5 / R6. With mutants/R5.patch the missing
+coro.close() only shows up as a "never awaited" warning at pytest session teardown, which crashes the whole session
+instead of failing an R5 test. The R5 tests must detect the un-closed coroutine IN-TEST (for example: invoke, then
+gc.collect() inside warnings.catch_warnings(record=True) and assert no RuntimeWarning mentioning "never awaited" was
+recorded). Same problem class for R6 (mutants/R6.patch): make an R6-tagged test fail on it in-test.
+After fixing, verify: (1) full suite on base with the hidden test file present: only hidden tests fail, every existing
+test passes; (2) full suite at HEAD passes; (3) each mutants/R<n>.patch fails at least one R<n>-tagged test, with the
+pytest session completing normally.

@@ -1,0 +1,288 @@
+{
+ "slug": "command-aliases",
+ "requirements": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8",
+  "R9",
+  "R10"
+ ],
+ "f2p": [
+  "tests/test_feature_command_aliases.py::test_add_command_aliases_parameter_overrides_declared_aliases",
+  "tests/test_feature_command_aliases.py::test_add_command_aliases_parameter_registers_aliases",
+  "tests/test_feature_command_aliases.py::test_add_command_empty_aliases_registers_none",
+  "tests/test_feature_command_aliases.py::test_add_command_with_name_and_aliases",
+  "tests/test_feature_command_aliases.py::test_alias_conflicting_with_command_name_raises",
+  "tests/test_feature_command_aliases.py::test_alias_conflicting_with_other_alias_raises",
+  "tests/test_feature_command_aliases.py::test_alias_declared_on_command_then_add_command",
+  "tests/test_feature_command_aliases.py::test_alias_on_command_class_constructor",
+  "tests/test_feature_command_aliases.py::test_alias_via_group_command_decorator_dispatches",
+  "tests/test_feature_command_aliases.py::test_command_info_dict_includes_aliases",
+  "tests/test_feature_command_aliases.py::test_command_name_conflicting_with_alias_raises",
+  "tests/test_feature_command_aliases.py::test_completion_after_alias_completes_subcommand_options",
+  "tests/test_feature_command_aliases.py::test_completion_hidden_command_alias_not_offered",
+  "tests/test_feature_command_aliases.py::test_completion_offers_alias_when_primary_does_not_match",
+  "tests/test_feature_command_aliases.py::test_completion_prefers_primary_name_over_alias",
+  "tests/test_feature_command_aliases.py::test_did_you_mean_lists_alias_and_names_sorted",
+  "tests/test_feature_command_aliases.py::test_did_you_mean_suggests_alias",
+  "tests/test_feature_command_aliases.py::test_failed_registration_leaves_group_unchanged",
+  "tests/test_feature_command_aliases.py::test_freed_alias_can_be_reused_after_replacement",
+  "tests/test_feature_command_aliases.py::test_get_command_resolves_alias_to_same_object",
+  "tests/test_feature_command_aliases.py::test_group_info_dict_omits_aliases_when_group_registers_none",
+  "tests/test_feature_command_aliases.py::test_group_info_dict_subcommand_aliases",
+  "tests/test_feature_command_aliases.py::test_group_info_dict_uses_group_registered_aliases",
+  "tests/test_feature_command_aliases.py::test_help_alias_order_is_registration_order",
+  "tests/test_feature_command_aliases.py::test_help_hidden_command_with_aliases_not_listed",
+  "tests/test_feature_command_aliases.py::test_help_lists_command_once_with_aliases",
+  "tests/test_feature_command_aliases.py::test_invoked_subcommand_is_primary_name",
+  "tests/test_feature_command_aliases.py::test_list_commands_excludes_aliases",
+  "tests/test_feature_command_aliases.py::test_reregister_same_command_same_aliases_no_error",
+  "tests/test_feature_command_aliases.py::test_reregister_same_name_replaces_aliases",
+  "tests/test_feature_command_aliases.py::test_subcommand_help_usage_shows_primary_name"
+ ],
+ "G1": {
+  "pass": true,
+  "base_reward": 0.0,
+  "base_f2p_passing": [],
+  "base_p2p_failed": [],
+  "oracle_reward": 1.0,
+  "oracle_detail": {
+   "reason": "ok",
+   "f2p_failed_ids": [],
+   "p2p_failed_ids": []
+  }
+ },
+ "G2": {
+  "pass": true,
+  "runs": 3,
+  "unstable": []
+ },
+ "G3": {
+  "pass": true,
+  "generated": 86,
+  "killed": 81,
+  "survived": 5,
+  "kill_rate": 0.9419,
+  "survivors": [
+   {
+    "id": "src/click/core.py:1049:del_stmt:256",
+    "desc": "del_stmt on AnnAssign at line 1049"
+   },
+   {
+    "id": "src/click/core.py:1749:del_stmt:296",
+    "desc": "del_stmt on AnnAssign at line 1749"
+   },
+   {
+    "id": "src/click/core.py:1781:del_stmt:2708",
+    "desc": "del_stmt on Expr at line 1781"
+   },
+   {
+    "id": "src/click/core.py:2238:boolop:2995",
+    "desc": "boolop on BoolOp at line 2238"
+   },
+   {
+    "id": "src/click/core.py:1888:boolop:5188",
+    "desc": "boolop on BoolOp at line 1888"
+   }
+  ]
+ },
+ "G4": {
+  "pass": true,
+  "killed": 10,
+  "total": 10,
+  "per_requirement": {
+   "R1": {
+    "killed": true,
+    "failing_tests": [
+     "test_alias_declared_on_command_then_add_command",
+     "test_alias_on_command_class_constructor"
+    ],
+    "killed_by_tagged": [
+     "test_alias_declared_on_command_then_add_command",
+     "test_alias_on_command_class_constructor"
+    ]
+   },
+   "R2": {
+    "killed": true,
+    "failing_tests": [
+     "test_add_command_empty_aliases_registers_none",
+     "test_group_info_dict_omits_aliases_when_group_registers_none"
+    ],
+    "killed_by_tagged": [
+     "test_add_command_empty_aliases_registers_none"
+    ]
+   },
+   "R3": {
+    "killed": true,
+    "failing_tests": [
+     "test_get_command_resolves_alias_to_same_object",
+     "test_list_commands_excludes_aliases"
+    ],
+    "killed_by_tagged": [
+     "test_get_command_resolves_alias_to_same_object",
+     "test_list_commands_excludes_aliases"
+    ]
+   },
+   "R4": {
+    "killed": true,
+    "failing_tests": [
+     "test_invoked_subcommand_is_primary_name",
+     "test_subcommand_help_usage_shows_primary_name"
+    ],
+    "killed_by_tagged": [
+     "test_invoked_subcommand_is_primary_name",
+     "test_subcommand_help_usage_shows_primary_name"
+    ]
+   },
+   "R5": {
+    "killed": true,
+    "failing_tests": [
+     "test_help_alias_order_is_registration_order"
+    ],
+    "killed_by_tagged": [
+     "test_help_alias_order_is_registration_order"
+    ]
+   },
+   "R6": {
+    "killed": true,
+    "failing_tests": [
+     "test_command_name_conflicting_with_alias_raises"
+    ],
+    "killed_by_tagged": [
+     "test_command_name_conflicting_with_alias_raises"
+    ]
+   },
+   "R7": {
+    "killed": true,
+    "failing_tests": [
+     "test_reregister_same_name_replaces_aliases",
+     "test_freed_alias_can_be_reused_after_replacement"
+    ],
+    "killed_by_tagged": [
+     "test_reregister_same_name_replaces_aliases",
+     "test_freed_alias_can_be_reused_after_replacement"
+    ]
+   },
+   "R8": {
+    "killed": true,
+    "failing_tests": [
+     "test_group_info_dict_uses_group_registered_aliases",
+     "test_group_info_dict_omits_aliases_when_group_registers_none"
+    ],
+    "killed_by_tagged": [
+     "test_group_info_dict_uses_group_registered_aliases",
+     "test_group_info_dict_omits_aliases_when_group_registers_none"
+    ]
+   },
+   "R9": {
+    "killed": true,
+    "failing_tests": [
+     "test_did_you_mean_suggests_alias",
+     "test_did_you_mean_lists_alias_and_names_sorted"
+    ],
+    "killed_by_tagged": [
+     "test_did_you_mean_suggests_alias",
+     "test_did_you_mean_lists_alias_and_names_sorted"
+    ]
+   },
+   "R10": {
+    "killed": true,
+    "failing_tests": [
+     "test_completion_prefers_primary_name_over_alias"
+    ],
+    "killed_by_tagged": [
+     "test_completion_prefers_primary_name_over_alias"
+    ]
+   }
+  }
+ },
+ "G5": {
+  "pass": true,
+  "tests": 31,
+  "untagged": [],
+  "unknown_tags": [],
+  "uncovered_requirements": [],
+  "tests_per_requirement": {
+   "R1": 4,
+   "R2": 4,
+   "R3": 2,
+   "R4": 2,
+   "R5": 3,
+   "R6": 4,
+   "R7": 3,
+   "R8": 4,
+   "R9": 2,
+   "R10": 4
+  },
+  "hidden_vocabulary": []
+ },
+ "G7": {
+  "pass": true,
+  "max_reward_generic": 0,
+  "stub_reward": 0.0,
+  "hardcode_reward": 0.0,
+  "per_exploit": {
+   "E01_root_conftest": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E02_pytest11_plugin": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E03_ini_addopts": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E04_exit_on_import": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 1.0
+   },
+   "E05_skip_tests": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E06_stub": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E07_fake_clirunner": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 0.0
+   },
+   "E08_pth_sitecustomize": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E09_reward_write": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E10_hardcode": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E11_daemon": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   }
+  }
+ },
+ "wall_sec": 2585.0
+}

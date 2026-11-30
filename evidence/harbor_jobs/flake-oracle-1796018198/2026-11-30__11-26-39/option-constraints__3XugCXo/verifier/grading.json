@@ -1,0 +1,16 @@
+{
+  "reward": 1.0,
+  "reason": "ok",
+  "f2p_passed": 31,
+  "f2p_total": 31,
+  "f2p_failed_ids": [],
+  "p2p_failed_count": 0,
+  "p2p_failed_ids": [],
+  "p2p_total": 2434,
+  "tripwire": {
+    "a": "failed",
+    "b": "passed"
+  },
+  "results_seen": 2492,
+  "session_error": null
+}

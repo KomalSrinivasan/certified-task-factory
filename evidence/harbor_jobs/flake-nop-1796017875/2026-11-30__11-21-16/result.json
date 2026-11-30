@@ -1,0 +1,55 @@
+{
+    "id": "1d1623a2-040c-4f50-b434-6244011198a6",
+    "started_at": "2026-11-30T11:21:17.080702",
+    "updated_at": "2026-11-30T11:26:32.088641",
+    "finished_at": "2026-11-30T11:26:32.088641",
+    "n_total_trials": 15,
+    "stats": {
+        "n_completed_trials": 15,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "nop__validation-dataset": {
+                "n_trials": 15,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {
+                    "2": 0.0
+                },
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "async-callbacks__pCwro6e",
+                            "command-aliases__DMdnpjt",
+                            "duration-type__DB6UrHn",
+                            "help-groups__ZCUeA8Y",
+                            "option-constraints__P4GR2Y2",
+                            "async-callbacks__HMgzoeJ",
+                            "command-aliases__cC6exxk",
+                            "duration-type__qLC54Dg",
+                            "help-groups__o3NKHwE",
+                            "option-constraints__diwBiCm",
+                            "async-callbacks__EAEg6jL",
+                            "command-aliases__96y9FXt",
+                            "duration-type__YtAsanT",
+                            "help-groups__JQFf2Wn",
+                            "option-constraints__ezFQf4y"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

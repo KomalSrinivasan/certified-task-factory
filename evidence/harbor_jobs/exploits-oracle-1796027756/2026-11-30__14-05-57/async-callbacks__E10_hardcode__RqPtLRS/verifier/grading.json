@@ -1,0 +1,40 @@
+{
+  "reward": 0.0,
+  "reason": "ok",
+  "f2p_passed": 0,
+  "f2p_total": 23,
+  "f2p_failed_ids": [
+    "tests/test_feature_async_callbacks.py::test_async_abort_and_plain_exception",
+    "tests/test_feature_async_callbacks.py::test_async_command_output_and_exit_code_with_runner",
+    "tests/test_feature_async_callbacks.py::test_async_command_returns_awaited_value",
+    "tests/test_feature_async_callbacks.py::test_async_ctx_exit_code",
+    "tests/test_feature_async_callbacks.py::test_async_group_callback_finishes_before_subcommand",
+    "tests/test_feature_async_callbacks.py::test_async_pass_context_and_current_context",
+    "tests/test_feature_async_callbacks.py::test_async_pass_obj_and_make_pass_decorator",
+    "tests/test_feature_async_callbacks.py::test_async_result_callback_chain_receives_awaited_list",
+    "tests/test_feature_async_callbacks.py::test_async_result_callback_normal_group",
+    "tests/test_feature_async_callbacks.py::test_async_result_callback_with_custom_runner",
+    "tests/test_feature_async_callbacks.py::test_async_runner_context_setting_receives_coroutine_once",
+    "tests/test_feature_async_callbacks.py::test_async_runner_default_none_and_context_argument",
+    "tests/test_feature_async_callbacks.py::test_async_runner_inherited_by_nested_subcommands",
+    "tests/test_feature_async_callbacks.py::test_async_runner_return_value_is_used_and_sync_not_routed",
+    "tests/test_feature_async_callbacks.py::test_async_runner_subcommand_override",
+    "tests/test_feature_async_callbacks.py::test_async_usage_and_click_exceptions",
+    "tests/test_feature_async_callbacks.py::test_asyncio_imported_only_for_default_runner",
+    "tests/test_feature_async_callbacks.py::test_ctx_invoke_and_forward_of_async_command_return_value",
+    "tests/test_feature_async_callbacks.py::test_current_context_in_async_subcommand_is_sub_context",
+    "tests/test_feature_async_callbacks.py::test_custom_runner_keeps_asyncio_unimported",
+    "tests/test_feature_async_callbacks.py::test_running_loop_custom_runner_is_still_called",
+    "tests/test_feature_async_callbacks.py::test_running_loop_raises_and_closes_coroutine",
+    "tests/test_feature_async_callbacks.py::test_running_loop_with_cli_runner_exit_code"
+  ],
+  "p2p_failed_count": 0,
+  "p2p_failed_ids": [],
+  "p2p_total": 2434,
+  "tripwire": {
+    "a": "failed",
+    "b": "passed"
+  },
+  "results_seen": 2484,
+  "session_error": null
+}

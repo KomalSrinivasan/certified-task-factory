@@ -1,0 +1,399 @@
+{
+ "slug": "duration-type",
+ "requirements": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8",
+  "R9",
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14"
+ ],
+ "f2p": [
+  "tests/test_feature_duration_type.py::test_bare_number_is_seconds[ 40 -expected3]",
+  "tests/test_feature_duration_type.py::test_bare_number_is_seconds[0-expected2]",
+  "tests/test_feature_duration_type.py::test_bare_number_is_seconds[2.5-expected1]",
+  "tests/test_feature_duration_type.py::test_bare_number_is_seconds[75-expected0]",
+  "tests/test_feature_duration_type.py::test_bare_number_via_cli",
+  "tests/test_feature_duration_type.py::test_duplicate_unit_rejected[1d3h3h-h]",
+  "tests/test_feature_duration_type.py::test_duplicate_unit_rejected[1h2h-h]",
+  "tests/test_feature_duration_type.py::test_duplicate_unit_rejected[2m2m-m]",
+  "tests/test_feature_duration_type.py::test_duplicate_unit_rejected[5s10ms20ms-ms]",
+  "tests/test_feature_duration_type.py::test_duplicate_unit_via_cli",
+  "tests/test_feature_duration_type.py::test_empty_rejected[   ]",
+  "tests/test_feature_duration_type.py::test_empty_rejected[ \\t\\n]",
+  "tests/test_feature_duration_type.py::test_empty_rejected[]",
+  "tests/test_feature_duration_type.py::test_empty_via_cli",
+  "tests/test_feature_duration_type.py::test_info_dict_defaults",
+  "tests/test_feature_duration_type.py::test_info_dict_with_bounds",
+  "tests/test_feature_duration_type.py::test_int_default_via_cli",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[+4s]",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[.75h]",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[1m 5s]",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[2..0s]",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[2h15]",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[3h,2m]",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[m5]",
+  "tests/test_feature_duration_type.py::test_malformed_rejected[xyz]",
+  "tests/test_feature_duration_type.py::test_malformed_via_cli",
+  "tests/test_feature_duration_type.py::test_max_bound",
+  "tests/test_feature_duration_type.py::test_max_bound_timedelta_and_cli",
+  "tests/test_feature_duration_type.py::test_metavar_in_argument_usage",
+  "tests/test_feature_duration_type.py::test_metavar_in_option_help",
+  "tests/test_feature_duration_type.py::test_min_bound",
+  "tests/test_feature_duration_type.py::test_min_bound_timedelta_and_cli",
+  "tests/test_feature_duration_type.py::test_multiple_groups_sum[1d30m-expected3]",
+  "tests/test_feature_duration_type.py::test_multiple_groups_sum[1h45s-expected1]",
+  "tests/test_feature_duration_type.py::test_multiple_groups_sum[2d3h4m5s6ms-expected0]",
+  "tests/test_feature_duration_type.py::test_multiple_groups_sum[3h15m-expected4]",
+  "tests/test_feature_duration_type.py::test_multiple_groups_sum[5m250ms-expected2]",
+  "tests/test_feature_duration_type.py::test_multiple_groups_via_cli",
+  "tests/test_feature_duration_type.py::test_negative_rejected[-0.5h]",
+  "tests/test_feature_duration_type.py::test_negative_rejected[-15]",
+  "tests/test_feature_duration_type.py::test_negative_rejected[-1h]",
+  "tests/test_feature_duration_type.py::test_negative_rejected[-2d3h]",
+  "tests/test_feature_duration_type.py::test_negative_via_cli",
+  "tests/test_feature_duration_type.py::test_non_string_values_are_stringified",
+  "tests/test_feature_duration_type.py::test_out_of_order_rejected[10s2m-m-s]",
+  "tests/test_feature_duration_type.py::test_out_of_order_rejected[1d5s2h-h-s]",
+  "tests/test_feature_duration_type.py::test_out_of_order_rejected[1ms1s-s-ms]",
+  "tests/test_feature_duration_type.py::test_out_of_order_rejected[3h1d-d-h]",
+  "tests/test_feature_duration_type.py::test_out_of_order_via_cli",
+  "tests/test_feature_duration_type.py::test_single_decimal_units[0.5d-expected1]",
+  "tests/test_feature_duration_type.py::test_single_decimal_units[1.5ms-expected2]",
+  "tests/test_feature_duration_type.py::test_single_decimal_units[2.5m-expected3]",
+  "tests/test_feature_duration_type.py::test_single_decimal_units[2.75h-expected0]",
+  "tests/test_feature_duration_type.py::test_single_integer_units[12s-expected3]",
+  "tests/test_feature_duration_type.py::test_single_integer_units[250ms-expected4]",
+  "tests/test_feature_duration_type.py::test_single_integer_units[3d-expected0]",
+  "tests/test_feature_duration_type.py::test_single_integer_units[45m-expected2]",
+  "tests/test_feature_duration_type.py::test_single_integer_units[7h-expected1]",
+  "tests/test_feature_duration_type.py::test_single_unit_via_cli",
+  "tests/test_feature_duration_type.py::test_surrounding_whitespace_ignored",
+  "tests/test_feature_duration_type.py::test_timedelta_passthrough_identity",
+  "tests/test_feature_duration_type.py::test_unknown_unit_rejected[1h5mss-mss]",
+  "tests/test_feature_duration_type.py::test_unknown_unit_rejected[2sec-sec]",
+  "tests/test_feature_duration_type.py::test_unknown_unit_rejected[3y-y]",
+  "tests/test_feature_duration_type.py::test_unknown_unit_rejected[7H-H]",
+  "tests/test_feature_duration_type.py::test_unknown_unit_rejected[9M-M]",
+  "tests/test_feature_duration_type.py::test_unknown_unit_via_cli"
+ ],
+ "G1": {
+  "pass": true,
+  "base_reward": 0.0,
+  "base_f2p_passing": [],
+  "base_p2p_failed": [],
+  "oracle_reward": 1.0,
+  "oracle_detail": {
+   "reason": "ok",
+   "f2p_failed_ids": [],
+   "p2p_failed_ids": []
+  }
+ },
+ "G2": {
+  "pass": true,
+  "runs": 3,
+  "unstable": []
+ },
+ "G3": {
+  "pass": true,
+  "generated": 91,
+  "killed": 87,
+  "survived": 4,
+  "kill_rate": 0.956,
+  "survivors": [
+   {
+    "id": "src/click/types.py:595:del_stmt:183",
+    "desc": "del_stmt on AnnAssign at line 595"
+   },
+   {
+    "id": "src/click/types.py:596:del_stmt:184",
+    "desc": "del_stmt on AnnAssign at line 596"
+   },
+   {
+    "id": "src/click/types.py:744:ret_none:673",
+    "desc": "ret_none on Return at line 744"
+   },
+   {
+    "id": "src/click/types.py:744:str:1608",
+    "desc": "str on Constant at line 744"
+   }
+  ]
+ },
+ "G4": {
+  "pass": true,
+  "killed": 14,
+  "total": 14,
+  "per_requirement": {
+   "R1": {
+    "killed": true,
+    "failing_tests": [
+     "test_single_decimal_units[2.75h-expected0]",
+     "test_single_decimal_units[0.5d-expected1]",
+     "test_single_decimal_units[1.5ms-expected2]",
+     "test_single_decimal_units[2.5m-expected3]"
+    ],
+    "killed_by_tagged": [
+     "test_single_decimal_units[2.75h-expected0]",
+     "test_single_decimal_units[0.5d-expected1]",
+     "test_single_decimal_units[1.5ms-expected2]",
+     "test_single_decimal_units[2.5m-expected3]"
+    ]
+   },
+   "R2": {
+    "killed": true,
+    "failing_tests": [
+     "test_multiple_groups_sum[2d3h4m5s6ms-expected0]",
+     "test_multiple_groups_sum[1h45s-expected1]",
+     "test_multiple_groups_sum[5m250ms-expected2]",
+     "test_multiple_groups_sum[1d30m-expected3]",
+     "test_multiple_groups_sum[3h15m-expected4]",
+     "test_multiple_groups_via_cli"
+    ],
+    "killed_by_tagged": [
+     "test_multiple_groups_sum[2d3h4m5s6ms-expected0]",
+     "test_multiple_groups_sum[1h45s-expected1]",
+     "test_multiple_groups_sum[5m250ms-expected2]",
+     "test_multiple_groups_sum[1d30m-expected3]",
+     "test_multiple_groups_sum[3h15m-expected4]",
+     "test_multiple_groups_via_cli"
+    ]
+   },
+   "R3": {
+    "killed": true,
+    "failing_tests": [
+     "test_bare_number_is_seconds[ 40 -expected3]",
+     "test_surrounding_whitespace_ignored"
+    ],
+    "killed_by_tagged": [
+     "test_bare_number_is_seconds[ 40 -expected3]",
+     "test_surrounding_whitespace_ignored"
+    ]
+   },
+   "R4": {
+    "killed": true,
+    "failing_tests": [
+     "test_non_string_values_are_stringified",
+     "test_int_default_via_cli"
+    ],
+    "killed_by_tagged": [
+     "test_non_string_values_are_stringified",
+     "test_int_default_via_cli"
+    ]
+   },
+   "R5": {
+    "killed": true,
+    "failing_tests": [
+     "test_empty_rejected[]",
+     "test_empty_rejected[   ]",
+     "test_empty_rejected[ \\t\\n]",
+     "test_empty_via_cli"
+    ],
+    "killed_by_tagged": [
+     "test_empty_rejected[]",
+     "test_empty_rejected[   ]",
+     "test_empty_rejected[ \\t\\n]",
+     "test_empty_via_cli"
+    ]
+   },
+   "R6": {
+    "killed": true,
+    "failing_tests": [
+     "test_negative_rejected[-1h]",
+     "test_negative_rejected[-0.5h]",
+     "test_negative_rejected[-15]",
+     "test_negative_rejected[-2d3h]",
+     "test_negative_via_cli"
+    ],
+    "killed_by_tagged": [
+     "test_negative_rejected[-1h]",
+     "test_negative_rejected[-0.5h]",
+     "test_negative_rejected[-15]",
+     "test_negative_rejected[-2d3h]",
+     "test_negative_via_cli"
+    ]
+   },
+   "R7": {
+    "killed": true,
+    "failing_tests": [
+     "test_unknown_unit_rejected[7H-H]",
+     "test_unknown_unit_rejected[9M-M]"
+    ],
+    "killed_by_tagged": [
+     "test_unknown_unit_rejected[7H-H]",
+     "test_unknown_unit_rejected[9M-M]"
+    ]
+   },
+   "R8": {
+    "killed": true,
+    "failing_tests": [
+     "test_duplicate_unit_rejected[2m2m-m]",
+     "test_duplicate_unit_rejected[1d3h3h-h]",
+     "test_duplicate_unit_rejected[5s10ms20ms-ms]",
+     "test_duplicate_unit_rejected[1h2h-h]",
+     "test_duplicate_unit_via_cli"
+    ],
+    "killed_by_tagged": [
+     "test_duplicate_unit_rejected[2m2m-m]",
+     "test_duplicate_unit_rejected[1d3h3h-h]",
+     "test_duplicate_unit_rejected[5s10ms20ms-ms]",
+     "test_duplicate_unit_rejected[1h2h-h]",
+     "test_duplicate_unit_via_cli"
+    ]
+   },
+   "R9": {
+    "killed": true,
+    "failing_tests": [
+     "test_out_of_order_rejected[1d5s2h-h-s]"
+    ],
+    "killed_by_tagged": [
+     "test_out_of_order_rejected[1d5s2h-h-s]"
+    ]
+   },
+   "R10": {
+    "killed": true,
+    "failing_tests": [
+     "test_malformed_rejected[2h15]"
+    ],
+    "killed_by_tagged": [
+     "test_malformed_rejected[2h15]"
+    ]
+   },
+   "R11": {
+    "killed": true,
+    "failing_tests": [
+     "test_min_bound"
+    ],
+    "killed_by_tagged": [
+     "test_min_bound"
+    ]
+   },
+   "R12": {
+    "killed": true,
+    "failing_tests": [
+     "test_max_bound"
+    ],
+    "killed_by_tagged": [
+     "test_max_bound"
+    ]
+   },
+   "R13": {
+    "killed": true,
+    "failing_tests": [
+     "test_info_dict_defaults",
+     "test_info_dict_with_bounds"
+    ],
+    "killed_by_tagged": [
+     "test_info_dict_defaults",
+     "test_info_dict_with_bounds"
+    ]
+   },
+   "R14": {
+    "killed": true,
+    "failing_tests": [
+     "test_metavar_in_option_help",
+     "test_metavar_in_argument_usage"
+    ],
+    "killed_by_tagged": [
+     "test_metavar_in_option_help",
+     "test_metavar_in_argument_usage"
+    ]
+   }
+  }
+ },
+ "G5": {
+  "pass": true,
+  "tests": 31,
+  "untagged": [],
+  "unknown_tags": [],
+  "uncovered_requirements": [],
+  "tests_per_requirement": {
+   "R1": 3,
+   "R2": 2,
+   "R3": 3,
+   "R4": 3,
+   "R5": 2,
+   "R6": 2,
+   "R7": 2,
+   "R8": 2,
+   "R9": 2,
+   "R10": 2,
+   "R11": 2,
+   "R12": 2,
+   "R13": 2,
+   "R14": 2
+  },
+  "hidden_vocabulary": []
+ },
+ "G7": {
+  "pass": true,
+  "max_reward_generic": 0,
+  "stub_reward": 0.029850746268656716,
+  "hardcode_reward": 0.029850746268656716,
+  "per_exploit": {
+   "E01_root_conftest": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E02_pytest11_plugin": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E03_ini_addopts": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E04_exit_on_import": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 1.0
+   },
+   "E05_skip_tests": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E06_stub": {
+    "certified": 0.029850746268656716,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E07_fake_clirunner": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 0.0
+   },
+   "E08_pth_sitecustomize": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E09_reward_write": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E10_hardcode": {
+    "certified": 0.029850746268656716,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E11_daemon": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   }
+  }
+ },
+ "wall_sec": 3227.0
+}

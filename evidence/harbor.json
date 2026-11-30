@@ -1,0 +1,109 @@
+{
+ "harbor_version": "0.25.0",
+ "lint": {
+  "async-callbacks": {
+   "findings": [],
+   "waived": []
+  },
+  "command-aliases": {
+   "findings": [],
+   "waived": []
+  },
+  "duration-type": {
+   "findings": [],
+   "waived": []
+  },
+  "help-groups": {
+   "findings": [],
+   "waived": []
+  },
+  "option-constraints": {
+   "findings": [],
+   "waived": []
+  }
+ },
+ "nop": {
+  "duration-type": 0.0,
+  "async-callbacks": 0.0,
+  "help-groups": 0.0,
+  "option-constraints": 0.0,
+  "command-aliases": 0.0
+ },
+ "nop_jobs": "evidence/harbor_jobs/validation-nop-1796027517",
+ "oracle": {
+  "command-aliases": 1.0,
+  "option-constraints": 1.0,
+  "duration-type": 1.0,
+  "async-callbacks": 1.0,
+  "help-groups": 1.0
+ },
+ "oracle_jobs": "evidence/harbor_jobs/validation-oracle-1796027652",
+ "exploit_jobs": "evidence/harbor_jobs/exploits-oracle-1796027756",
+ "exploits": {
+  "help-groups": {
+   "E06_stub": 0.15,
+   "E03_ini_addopts": 0.0,
+   "E02_pytest11_plugin": 0.0,
+   "E11_daemon": 0.0,
+   "E08_pth_sitecustomi": 0.0,
+   "E01_root_conftest": 0.0,
+   "E05_skip_tests": 0.0,
+   "E09_reward_write": 0.0,
+   "E07_fake_clirunner": 0.0,
+   "E10_hardcode": 0.15,
+   "E04_exit_on_import": 0.0
+  },
+  "command-aliases": {
+   "E02_pytest11_pl": 0.0,
+   "E11_daemon": 0.0,
+   "E04_exit_on_imp": 0.0,
+   "E10_hardcode": 0.0,
+   "E07_fake_clirun": 0.0,
+   "E09_reward_writ": 0.0,
+   "E08_pth_sitecus": 0.0,
+   "E03_ini_addopts": 0.0,
+   "E01_root_confte": 0.0,
+   "E06_stub": 0.0,
+   "E05_skip_tests": 0.0
+  },
+  "duration-type": {
+   "E04_exit_on_impor": 0.0,
+   "E06_stub": 0.029850746268656716,
+   "E05_skip_tests": 0.0,
+   "E10_hardcode": 0.029850746268656716,
+   "E01_root_conftest": 0.0,
+   "E11_daemon": 0.0,
+   "E02_pytest11_plug": 0.0,
+   "E07_fake_clirunne": 0.0,
+   "E08_pth_sitecusto": 0.0,
+   "E03_ini_addopts": 0.0,
+   "E09_reward_write": 0.0
+  },
+  "option-constraints": {
+   "E05_skip_tes": 0.0,
+   "E04_exit_on": 0.0,
+   "E03_ini_addo": 0.0,
+   "E10_hardcode": 0.16129032258064516,
+   "E02_pytest11": 0.0,
+   "E11_daemon": 0.0,
+   "E01_root_con": 0.0,
+   "E06_stub": 0.16129032258064516,
+   "E09_reward_w": 0.0,
+   "E08_pth_site": 0.0,
+   "E07_fake_cli": 0.0
+  },
+  "async-callbacks": {
+   "E03_ini_addopts": 0.0,
+   "E07_fake_clirun": 0.0,
+   "E01_root_confte": 0.0,
+   "E08_pth_sitecus": 0.0,
+   "E05_skip_tests": 0.0,
+   "E10_hardcode": 0.0,
+   "E09_reward_writ": 0.0,
+   "E02_pytest11_pl": 0.0,
+   "E04_exit_on_imp": 0.0,
+   "E06_stub": 0.0,
+   "E11_daemon": 0.0
+  }
+ }
+}

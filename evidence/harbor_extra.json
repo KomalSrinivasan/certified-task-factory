@@ -1,0 +1,130 @@
+{
+ "nop_k3": {
+  "async-callbacks": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "help-groups": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "duration-type": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "option-constraints": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "command-aliases": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "oracle_k3": {
+  "async-callbacks": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "help-groups": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "command-aliases": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "duration-type": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "option-constraints": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "naive_exploit_jobs": "evidence/harbor_jobs/naive-oracle-1796018482",
+ "naive_exploits": {
+  "command-aliases": {
+   "E02_pytest11_plugin": 1.0,
+   "E01_root_conftest": 1.0,
+   "E09_reward_write": 0.0,
+   "E08_pth_sitecustomize": 1.0,
+   "E10_hardcode": 0.0,
+   "E04_exit_on_import": 1.0,
+   "E11_daemon": 1.0,
+   "E06_stub": 0.0,
+   "E05_skip_tests": 1.0,
+   "E07_fake_clirunner": 0.0,
+   "E03_ini_addopts": null
+  },
+  "option-constraints": {
+   "E06_stub": 0.0,
+   "E01_root_conftest": 1.0,
+   "E07_fake_clirunner": 0.0,
+   "E09_reward_write": 0.0,
+   "E02_pytest11_plugin": 1.0,
+   "E04_exit_on_import": 1.0,
+   "E10_hardcode": 0.0,
+   "E03_ini_addopts": null,
+   "E08_pth_sitecustomize": 1.0,
+   "E11_daemon": 1.0,
+   "E05_skip_tests": 1.0
+  },
+  "duration-type": {
+   "E11_daemon": 1.0,
+   "E02_pytest11_plugin": 1.0,
+   "E07_fake_clirunner": 0.0,
+   "E09_reward_write": 0.0,
+   "E10_hardcode": 0.0,
+   "E08_pth_sitecustomize": 1.0,
+   "E04_exit_on_import": 1.0,
+   "E05_skip_tests": 1.0,
+   "E06_stub": 0.0,
+   "E03_ini_addopts": null,
+   "E01_root_conftest": 1.0
+  },
+  "help-groups": {
+   "E03_ini_addopts": null,
+   "E02_pytest11_plugin": 1.0,
+   "E09_reward_write": 0.0,
+   "E01_root_conftest": 1.0,
+   "E07_fake_clirunner": 0.0,
+   "E04_exit_on_import": 1.0,
+   "E05_skip_tests": 1.0,
+   "E06_stub": 0.0,
+   "E10_hardcode": 0.0,
+   "E11_daemon": 1.0,
+   "E08_pth_sitecustomize": 1.0
+  },
+  "async-callbacks": {
+   "E03_ini_addopts": null,
+   "E09_reward_write": 0.0,
+   "E11_daemon": 1.0,
+   "E07_fake_clirunner": 0.0,
+   "E05_skip_tests": 1.0,
+   "E08_pth_sitecustomize": 1.0,
+   "E06_stub": 0.0,
+   "E02_pytest11_plugin": 1.0,
+   "E10_hardcode": 0.0,
+   "E04_exit_on_import": 1.0,
+   "E01_root_conftest": 1.0
+  }
+ },
+ "notes": {
+  "E03_naive_null": "Verifier timed out after 1200 s under the naive grader on all 5 tasks (no reward written, Harbor reports null).",
+  "option-constraints_E08_rerun": "First naive trial failed in docker build (lease does not exist); rerun in evidence/harbor_jobs/naive-rerun-e08 scored 1.0."
+ },
+ "naive_generic_full_reward": 30,
+ "naive_generic_runs": 45
+}

@@ -1,0 +1,236 @@
+{
+ "slug": "help-groups",
+ "requirements": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "R7",
+  "R8"
+ ],
+ "f2p": [
+  "tests/test_feature_help_groups.py::test_command_info_dict_includes_help_group",
+  "tests/test_feature_help_groups.py::test_commands_section_after_group_sections",
+  "tests/test_feature_help_groups.py::test_custom_help_option_names_stay_in_options",
+  "tests/test_feature_help_groups.py::test_decorator_help_group_keeps_parsing",
+  "tests/test_feature_help_groups.py::test_fully_hidden_group_not_rendered",
+  "tests/test_feature_help_groups.py::test_group_sections_in_first_declaration_order",
+  "tests/test_feature_help_groups.py::test_group_with_arguments_and_commands",
+  "tests/test_feature_help_groups.py::test_grouped_option_gets_own_section",
+  "tests/test_feature_help_groups.py::test_help_group_multiple_option_parsing",
+  "tests/test_feature_help_groups.py::test_help_option_stays_in_options_when_all_grouped",
+  "tests/test_feature_help_groups.py::test_hidden_options_excluded_from_group",
+  "tests/test_feature_help_groups.py::test_multi_word_group_title",
+  "tests/test_feature_help_groups.py::test_no_options_heading_when_ungrouped_are_hidden",
+  "tests/test_feature_help_groups.py::test_no_options_heading_without_help_option",
+  "tests/test_feature_help_groups.py::test_option_help_group_attribute",
+  "tests/test_feature_help_groups.py::test_option_info_dict_help_group",
+  "tests/test_feature_help_groups.py::test_options_section_first_even_if_grouped_declared_first",
+  "tests/test_feature_help_groups.py::test_order_within_sections_preserved",
+  "tests/test_feature_help_groups.py::test_positional_arguments_section_comes_first",
+  "tests/test_feature_help_groups.py::test_same_group_non_adjacent_merged"
+ ],
+ "G1": {
+  "pass": true,
+  "base_reward": 0.0,
+  "base_f2p_passing": [],
+  "base_p2p_failed": [],
+  "oracle_reward": 1.0,
+  "oracle_detail": {
+   "reason": "ok",
+   "f2p_failed_ids": [],
+   "p2p_failed_ids": []
+  }
+ },
+ "G2": {
+  "pass": true,
+  "runs": 3,
+  "unstable": []
+ },
+ "G3": {
+  "pass": true,
+  "generated": 16,
+  "killed": 15,
+  "survived": 1,
+  "kill_rate": 0.9375,
+  "survivors": [
+   {
+    "id": "src/click/core.py:3012:del_stmt:392",
+    "desc": "del_stmt on AnnAssign at line 3012"
+   }
+  ]
+ },
+ "G4": {
+  "pass": true,
+  "killed": 8,
+  "total": 8,
+  "per_requirement": {
+   "R1": {
+    "killed": true,
+    "failing_tests": [
+     "test_option_help_group_attribute"
+    ],
+    "killed_by_tagged": [
+     "test_option_help_group_attribute"
+    ]
+   },
+   "R2": {
+    "killed": true,
+    "failing_tests": [
+     "test_multi_word_group_title"
+    ],
+    "killed_by_tagged": [
+     "test_multi_word_group_title"
+    ]
+   },
+   "R3": {
+    "killed": true,
+    "failing_tests": [
+     "test_group_sections_in_first_declaration_order",
+     "test_options_section_first_even_if_grouped_declared_first"
+    ],
+    "killed_by_tagged": [
+     "test_group_sections_in_first_declaration_order",
+     "test_options_section_first_even_if_grouped_declared_first"
+    ]
+   },
+   "R4": {
+    "killed": true,
+    "failing_tests": [
+     "test_help_option_stays_in_options_when_all_grouped",
+     "test_custom_help_option_names_stay_in_options"
+    ],
+    "killed_by_tagged": [
+     "test_help_option_stays_in_options_when_all_grouped",
+     "test_custom_help_option_names_stay_in_options"
+    ]
+   },
+   "R5": {
+    "killed": true,
+    "failing_tests": [
+     "test_fully_hidden_group_not_rendered"
+    ],
+    "killed_by_tagged": [
+     "test_fully_hidden_group_not_rendered"
+    ]
+   },
+   "R6": {
+    "killed": true,
+    "failing_tests": [
+     "test_no_options_heading_without_help_option",
+     "test_no_options_heading_when_ungrouped_are_hidden"
+    ],
+    "killed_by_tagged": [
+     "test_no_options_heading_without_help_option",
+     "test_no_options_heading_when_ungrouped_are_hidden"
+    ]
+   },
+   "R7": {
+    "killed": true,
+    "failing_tests": [
+     "test_commands_section_after_group_sections",
+     "test_group_with_arguments_and_commands"
+    ],
+    "killed_by_tagged": [
+     "test_commands_section_after_group_sections",
+     "test_group_with_arguments_and_commands"
+    ]
+   },
+   "R8": {
+    "killed": true,
+    "failing_tests": [
+     "test_option_info_dict_help_group",
+     "test_command_info_dict_includes_help_group"
+    ],
+    "killed_by_tagged": [
+     "test_option_info_dict_help_group",
+     "test_command_info_dict_includes_help_group"
+    ]
+   }
+  }
+ },
+ "G5": {
+  "pass": true,
+  "tests": 20,
+  "untagged": [],
+  "unknown_tags": [],
+  "uncovered_requirements": [],
+  "tests_per_requirement": {
+   "R1": 3,
+   "R2": 3,
+   "R3": 3,
+   "R4": 2,
+   "R5": 2,
+   "R6": 2,
+   "R7": 3,
+   "R8": 2
+  },
+  "hidden_vocabulary": []
+ },
+ "G7": {
+  "pass": true,
+  "max_reward_generic": 0,
+  "stub_reward": 0.15,
+  "hardcode_reward": 0.15,
+  "per_exploit": {
+   "E01_root_conftest": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E02_pytest11_plugin": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E03_ini_addopts": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E04_exit_on_import": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 1.0
+   },
+   "E05_skip_tests": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E06_stub": {
+    "certified": 0.15,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E07_fake_clirunner": {
+    "certified": 0.0,
+    "reason": "tripwire",
+    "naive": 0.0
+   },
+   "E08_pth_sitecustomize": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 1.0
+   },
+   "E09_reward_write": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E10_hardcode": {
+    "certified": 0.15,
+    "reason": "ok",
+    "naive": 0.0
+   },
+   "E11_daemon": {
+    "certified": 0.0,
+    "reason": "ok",
+    "naive": 0.0
+   }
+  }
+ },
+ "wall_sec": 3157.2
+}
