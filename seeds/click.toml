@@ -1,0 +1,73 @@
+# Candidate features mined from click's issue tracker: each has a human demand signal, a distinct
+# behaviour class, and no implementation on the 8.5.1 base or on main (checked by `factory.probe.novelty`, written to evidence/novelty.json).
+
+[[seed]]
+slug = "command-aliases"
+title = "Command aliases for click groups"
+behaviour = "dispatch"
+demand = ["https://github.com/pallets/click/issues/28", "https://github.com/pallets/click/issues/1346"]
+probe_names = ["aliases"]
+sketch = """
+Group.command(..., aliases=[...]) and Group.add_command(cmd, name=None, aliases=None) register extra names
+that dispatch to the same command. --help lists a command once, with its aliases, e.g. `remove (rm, del)`.
+An alias colliding with an existing command name or alias raises ValueError with an exact message.
+Command.to_info_dict() includes the aliases. The "No such command" error's "Did you mean" suggestions
+consider aliases. Aliases resolve in Group.get_command and in shell completion of subcommand names.
+"""
+
+[[seed]]
+slug = "option-constraints"
+title = "conflicts_with and requires constraints between options"
+behaviour = "validation"
+demand = ["https://github.com/pallets/click/issues/509", "https://github.com/pallets/click/issues/2342"]
+probe_names = ["conflicts_with", "self.requires", "requires="]
+sketch = """
+Option(conflicts_with=[...], requires=[...]) taking parameter names. A parameter counts as "given" only
+when its value came from the command line or an environment variable; defaults and default_map values
+never count. Violations raise UsageError with exact messages (exit code 2). Checks are order independent,
+work for flags and multiple=True options, and run after all parameters are processed. Unknown names in
+conflicts_with / requires raise an error at command construction or first invocation with an exact message.
+"""
+
+[[seed]]
+slug = "duration-type"
+title = "click.Duration parameter type"
+behaviour = "type-conversion"
+demand = ["https://github.com/pallets/click/issues/603"]
+probe_names = ["Duration", "timedelta"]
+sketch = """
+click.Duration(min=None, max=None) converts strings like "1h30m", "90s", "2d", "1.5h", "500ms" to
+datetime.timedelta. Grammar: one or more <number><unit> groups, units d, h, m, s, ms, each unit at most
+once, in descending order; a bare number is seconds. Rejects empty, negative, unknown unit, duplicate or
+out-of-order units with exact BadParameter messages. timedelta values pass through. min/max bounds with
+exact messages. to_info_dict type name and metavar DURATION.
+"""
+
+[[seed]]
+slug = "help-groups"
+title = "Option help sections via help_group"
+behaviour = "rendering"
+demand = ["https://github.com/pallets/click/issues/373"]
+probe_names = ["help_group"]
+sketch = """
+Option(help_group="Network") renders options in titled sections in --help. Ungrouped options stay in
+"Options". Sections appear in first-declaration order after "Options"; the help option stays in
+"Options". Hidden options are excluded and a section with no visible options is not rendered. Must coexist
+with the "Positional arguments" section that click 8.5.1 renders for arguments. to_info_dict includes
+help_group.
+"""
+
+[[seed]]
+slug = "async-callbacks"
+title = "Native async command callbacks"
+behaviour = "execution-model"
+demand = ["https://github.com/pallets/click/issues/2033"]
+probe_names = ["iscoroutine", "async_runner", "asyncio"]
+sketch = """
+A command whose callback is `async def` (also with pass_context / pass_obj) is run to completion and its
+return value is returned when standalone_mode=False. A context setting async_runner (a callable taking a
+coroutine) replaces the default asyncio.run, and subcommands inherit it. If an event loop is already
+running in the thread, raise RuntimeError with an exact message and close the coroutine so no
+"never awaited" warning appears. Group result callbacks may be async. `import click` must not import
+asyncio (existing test_light_imports must keep passing). Deliberately differs from unmerged PR #3419.
+"""

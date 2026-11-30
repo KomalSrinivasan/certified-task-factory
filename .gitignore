@@ -1,0 +1,13 @@
+# Scratch: click clone, generation worktrees, Harbor job dirs (summaries ship in evidence/)
+work/
+out/
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.claude/settings.local.json
+# Internal planning, not part of the submission
+research/
+HANDOFF.md
+CLAUDE.md
