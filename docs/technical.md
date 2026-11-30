@@ -178,6 +178,15 @@ task. Evidence: `evidence/async-callbacks/prior_art.json`.
 Cost: generation used about $1.43 and 6.4 minutes of agent time per task on average ($7.16 for five
 tasks, plus $0.68 for one repair round). Gates, matrix and Harbor runs need no model calls.
 
+Repeatability: we ran `python -m factory all` once more on a clean copy of the repository (source
+files and README only, environment built from the README). With no manual help it certified all five
+tasks in 5 hours 9 minutes for $8.87. Two tasks needed one automatic repair round each (command-aliases
+for its mutant kill rate, async-callbacks for requirement tagging); none were discarded. Generation is
+not deterministic, so the rebuilt tasks differ from the shipped ones, but they clear the same bars:
+260 of 268 code mutants caught (97.0%), 55 of 55 wrong implementations caught, nop 0.0 and oracle 1.0
+under Harbor, 0.0 on every generic exploit, an exact 5x5 identity matrix. The shipped tasks are from the
+first run; the rebuild's certificates and log are in `evidence/repeatability/`.
+
 ## 8. Failure cases and manual fixes
 
 Every intervention is logged in `evidence/pipeline_log.jsonl`. In the order they happened:

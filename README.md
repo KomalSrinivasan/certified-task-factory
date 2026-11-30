@@ -1,6 +1,7 @@
 # Certified, Hack-Proof Task Factory
 
 Team Controlled Freaks. Innodata AI Hackathon, Track 1 (Coding Task Factory).
+Project page: https://taskfactory.komalvardhan.com
 
 In coding-task data, the tests are the product. This factory turns a pinned release of
 [pallets/click](https://github.com/pallets/click) into Harbor 0.25 feature-development tasks, and it
@@ -99,6 +100,9 @@ All five: Harbor nop 0.0 and oracle 1.0 on three reruns each, `harbor lint` clea
 exact identity. The 9 generic exploits score 0.0 in all 45 Harbor runs; a standard grader that uses
 pytest's exit code gives 1.0 on 30 of the same 45. Model cost averaged $1.43 per task.
 
+Repeatability: a second `factory all` run on a clean copy certified all five tasks with no manual fixes
+in 5 hours 9 minutes for $8.87 (`evidence/repeatability/summary.json`).
+
 Where to look:
 
 | File | What it shows |
@@ -110,5 +114,6 @@ Where to look:
 | `evidence/matrix.json` | cross-task matrix |
 | `evidence/novelty.json`, `evidence/async-callbacks/prior_art.json` | features absent upstream; closed PR #3419 scores 0.52 |
 | `evidence/pipeline_log.jsonl` | every generation, repair and manual fix |
+| `evidence/repeatability/` | the clean-copy rebuild: certificates, matrix, Harbor results, log |
 
 How it works, what failed and what we fixed by hand: [docs/technical.md](docs/technical.md).
